@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Startup Screen -->
+  <div id="boot-screen">
+    <div class="boot-logo">N</div>
+    <h1>NovaOS</h1>
+    <p>Starting your experience...</p>
+    <div class="boot-loader"></div>
+  </div>
+
+  <!-- Desktop -->
+  <div id="desktop">
+
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+
+      <div class="desktop-icon" data-app="explorer">
+        <div class="icon-image">📁</div>
+        <span>File Explorer</span>
+      </div>
+
+      <div class="desktop-icon" data-app="notepad">
+        <div class="icon-image">📝</div>
+        <span>Notepad</span>
+      </div>
+
+      <div class="desktop-icon" data-app="calculator">
+        <div class="icon-image">🧮</div>
+        <span>Calculator</span>
+      </div>
+
+      <div class="desktop-icon" data-app="settings">
+        <div class="icon-image">⚙️</div>
+        <span>Settings</span>
+      </div>
+
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+
+      <button id="start-button">
+        ✦ Nova
+      </button>
+
+      <div id="taskbar-apps"></div>
+
+      <div id="system-tray">
+        <span id="clock">00:00</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
