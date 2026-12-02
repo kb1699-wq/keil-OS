@@ -72,7 +72,7 @@ const desktopIcons = document.querySelectorAll(".desktop-icon");
 const startApps = document.querySelectorAll(".start-app");
 
 function showAppMessage(appName) {
-  alert(appName + " app will be built in a future step!");
+  openNovaApp(appName);
 }
 
 desktopIcons.forEach(function (icon) {
@@ -118,3 +118,211 @@ powerButton.addEventListener("click", function () {
   startMenu.style.display = "none";
   alert("NovaOS power options will be built in a future step!");
 });
+
+/* ==============================
+   NOVAOS WINDOW SYSTEM
+============================== */
+
+const windowArea = document.getElementById("window-area");
+
+let windowCount = 0;
+let highestWindow = 100;
+
+/* ==============================
+   CREATE APPLICATION WINDOW
+============================== */
+
+function openApp(appName, appIcon) {
+
+  const existingWindow = document.querySelector(
+    '.app-window[data-app="' + appName + '"]'
+  );
+
+  if (existingWindow) {
+    existingWindow.style.display = "flex";
+    existingWindow.classList.remove("maximized");
+    bringWindowToFront(existingWindow);
+    return;
+  }
+
+  windowCount++;
+
+  const appWindow = document.createElement("div");
+
+  appWindow.className = "app-window";
+  appWindow.dataset.app = appName;
+
+  appWindow.style.left = (40 + windowCount * 25) + "px";
+  appWindow.style.top = (40 + windowCount * 20) + "px";
+
+  appWindow.style.zIndex = ++highestWindow;
+
+  appWindow.innerHTML = `
+    <div class="window-titlebar">
+
+      <div class="window-title">
+        <span>${appIcon}</span>
+        <span>${appName}</span>
+      </div>
+
+      <div class="window-controls">
+
+        <button class="minimize-window" title="Minimize">−</button>
+
+        <button class="maximize-window" title="Maximize">□</button>
+
+        <button class="close-window" title="Close">×</button>
+
+      </div>
+
+    </div>
+
+    <div class="window-content">
+      <h2>${appIcon} ${appName}</h2>
+      <p>Welcome to NovaOS ${appName}!</p>
+      <p>This application is being developed.</p>
+    </div>
+  `;
+
+  windowArea.appendChild(appWindow);
+
+  setupWindowControls(appWindow);
+
+  bringWindowToFront(appWindow);
+}
+
+/* ==============================
+   BRING WINDOW TO FRONT
+============================== */
+
+function bringWindowToFront(appWindow) {
+
+  highestWindow++;
+
+  appWindow.style.zIndex = highestWindow;
+}
+
+/* ==============================
+   WINDOW CONTROLS
+============================== */
+
+function setupWindowControls(appWindow) {
+
+  const minimizeButton =
+    appWindow.querySelector(".minimize-window");
+
+  const maximizeButton =
+    appWindow.querySelector(".maximize-window");
+
+  const closeButton =
+    appWindow.querySelector(".close-window");
+
+  const titleBar =
+    appWindow.querySelector(".window-titlebar");
+
+  minimizeButton.addEventListener("click", function () {
+
+    appWindow.style.display = "none";
+
+  });
+
+  maximizeButton.addEventListener("click", function () {
+
+    appWindow.classList.toggle("maximized");
+
+  });
+
+  closeButton.addEventListener("click", function () {
+
+    appWindow.remove();
+
+  });
+
+  appWindow.addEventListener("mousedown", function () {
+
+    bringWindowToFront(appWindow);
+
+  });
+
+  /* ==============================
+     WINDOW DRAGGING
+  ============================== */
+
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  titleBar.addEventListener("mousedown", function(event) {
+
+    if (event.target.closest("button")) return;
+
+    if (appWindow.classList.contains("maximized")) return;
+
+    dragging = true;
+
+    const rect = appWindow.getBoundingClientRect();
+
+    offsetX = event.clientX - rect.left;
+    offsetY = event.clientY - rect.top;
+
+    bringWindowToFront(appWindow);
+
+  });
+
+  document.addEventListener("mousemove", function(event) {
+
+    if (!dragging) return;
+
+    const areaRect = windowArea.getBoundingClientRect();
+
+    let newX = event.clientX - areaRect.left - offsetX;
+    let newY = event.clientY - areaRect.top - offsetY;
+
+    newX = Math.max(0, Math.min(
+      newX,
+      windowArea.clientWidth - appWindow.offsetWidth
+    ));
+
+    newY = Math.max(0, Math.min(
+      newY,
+      windowArea.clientHeight - 45
+    ));
+
+    appWindow.style.left = newX + "px";
+    appWindow.style.top = newY + "px";
+
+  });
+
+  document.addEventListener("mouseup", function() {
+
+    dragging = false;
+
+  });
+
+}
+
+/* ==============================
+   OPEN PINNED APPLICATIONS
+============================== */
+
+function openNovaApp(appName) {
+
+  const appIcons = {
+    explorer: "📁",
+    notepad: "📝",
+    calculator: "🧮",
+    settings: "⚙️"
+  };
+
+  const appNames = {
+    explorer: "File Explorer",
+    notepad: "Notepad",
+    calculator: "Calculator",
+    settings: "Settings"
+  };
+
+  if (!appIcons[appName]) return;
+
+  openApp(appNames[appName], appIcons[appName]);
+
+}
