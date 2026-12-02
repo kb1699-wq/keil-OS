@@ -186,6 +186,20 @@ function openApp(appName, appIcon) {
 
   windowArea.appendChild(appWindow);
 
+  // Create a taskbar button for this application
+  const taskbarButton = document.createElement("button");
+
+  taskbarButton.className = "taskbar-app-button";
+  taskbarButton.textContent = appIcon + " " + appName;
+  taskbarButton.title = "Open " + appName;
+
+  taskbarButton.addEventListener("click", function () {
+    appWindow.style.display = "flex";
+    bringWindowToFront(appWindow);
+  });
+
+  taskbarApps.appendChild(taskbarButton);
+
   setupWindowControls(appWindow);
 
   bringWindowToFront(appWindow);
