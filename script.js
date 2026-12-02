@@ -53,13 +53,15 @@ setInterval(updateClock, 1000);
 
 const startMenu = document.getElementById("start-menu");
 
-startButton.addEventListener("click", function () {
-  if (startMenu.style.display === "block") {
-    startMenu.style.display = "none";
-  } else {
-    startMenu.style.display = "block";
-  }
-});
+if (startButton && startMenu) {
+  startButton.addEventListener("click", function () {
+    const isOpen = window.getComputedStyle(startMenu).display !== "none";
+
+    startMenu.style.display = isOpen ? "none" : "block";
+  });
+} else {
+  console.error("NovaOS: Start button or Start Menu was not found.");
+}
 
 
 /* ==============================
