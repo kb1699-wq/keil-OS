@@ -124,7 +124,7 @@ powerButton.addEventListener("click", function () {
 ============================== */
 
 const windowArea = document.getElementById("window-area");
-
+const taskbarApps = document.getElementById("taskbar-apps");
 let windowCount = 0;
 let highestWindow = 100;
 
