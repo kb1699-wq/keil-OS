@@ -524,6 +524,7 @@ body {
   }
 
   .app-window {
+    resize: both;
     left: 5px;
     top: 10px;
     width: calc(100% - 10px);
