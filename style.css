@@ -526,3 +526,28 @@ body {
     resize: both;
   }
 }
+
+/* NOVAOS TASKBAR APP BUTTONS */
+
+#taskbar-apps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  overflow-x: auto;
+}
+
+.taskbar-app-button {
+  padding: 8px 12px;
+  color: white;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(120, 160, 255, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.taskbar-app-button:hover {
+  background: rgba(100, 150, 255, 0.35);
+}
