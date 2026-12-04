@@ -125,6 +125,22 @@ powerButton.addEventListener("click", function () {
 
 const windowArea = document.getElementById("window-area");
 const taskbarApps = document.getElementById("taskbar-apps");
+
+// NOVAOS VIRTUAL DESKTOP SYSTEM
+
+const desktopSwitcher = document.getElementById("desktop-switcher");
+const addDesktopButton = document.getElementById("add-desktop");
+
+let virtualDesktops = [
+  {
+    id: 1,
+    name: "Desktop 1"
+  }
+];
+
+let currentDesktop = 1;
+let nextDesktopId = 2;
+
 let windowCount = 0;
 let highestWindow = 100;
 
