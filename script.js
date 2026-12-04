@@ -337,6 +337,7 @@ minimizeButton.addEventListener("click", function () {
 
  
 
+
 document.addEventListener("mouseup", function() {
 
   if (!dragging) return;
@@ -346,19 +347,34 @@ document.addEventListener("mouseup", function() {
   const areaRect = windowArea.getBoundingClientRect();
 
   const currentX = parseFloat(appWindow.style.left) || 0;
+  const currentY = parseFloat(appWindow.style.top) || 0;
 
   appWindow.classList.remove("snap-left", "snap-right");
 
-  // Snap to the left edge of the workspace
-  if (currentX <= 20) {
-    appWindow.classList.add("snap-left");
+  // Snap to the top edge to maximize
+  if (currentY <= 20) {
+
+    appWindow.classList.remove("snap-left", "snap-right");
+    appWindow.classList.add("maximized");
+
   }
 
-  // Snap to the right edge of the workspace
+  // Snap to the left edge
+  else if (currentX <= 20) {
+
+    appWindow.classList.remove("maximized");
+    appWindow.classList.add("snap-left");
+
+  }
+
+  // Snap to the right edge
   else if (
     currentX + appWindow.offsetWidth >= windowArea.clientWidth - 20
   ) {
+
+    appWindow.classList.remove("maximized");
     appWindow.classList.add("snap-right");
+
   }
 
 });
