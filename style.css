@@ -551,3 +551,16 @@ body {
 .taskbar-app-button:hover {
   background: rgba(100, 150, 255, 0.35);
 }
+
+/* MINIMIZED APP INDICATOR */
+
+.taskbar-app-button.app-minimized {
+  opacity: 0.55;
+  border-bottom: 3px solid #8b9cff;
+  background: rgba(80, 100, 160, 0.15);
+}
+
+.taskbar-app-button.app-minimized:hover {
+  opacity: 1;
+  background: rgba(100, 150, 255, 0.35);
+}
