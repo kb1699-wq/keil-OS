@@ -335,11 +335,34 @@ minimizeButton.addEventListener("click", function () {
 
   });
 
-  document.addEventListener("mouseup", function() {
+ 
+document.addEventListener("mouseup", function() {
 
-    dragging = false;
+  if (!dragging) return;
 
-  });
+  dragging = false;
+
+  const areaRect = windowArea.getBoundingClientRect();
+  const windowRect = appWindow.getBoundingClientRect();
+
+  appWindow.classList.remove("snap-left", "snap-right");
+
+  // Snap to the left edge
+  if (windowRect.left <= areaRect.left + 20) {
+
+    appWindow.classList.add("snap-left");
+
+  }
+
+  // Snap to the right edge
+  else if (windowRect.right >= areaRect.right - 20) {
+
+    appWindow.classList.add("snap-right");
+
+  }
+
+});
+
 
 }
 
