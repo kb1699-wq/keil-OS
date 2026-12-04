@@ -336,6 +336,7 @@ minimizeButton.addEventListener("click", function () {
   });
 
  
+
 document.addEventListener("mouseup", function() {
 
   if (!dragging) return;
@@ -343,22 +344,21 @@ document.addEventListener("mouseup", function() {
   dragging = false;
 
   const areaRect = windowArea.getBoundingClientRect();
-  const windowRect = appWindow.getBoundingClientRect();
+
+  const currentX = parseFloat(appWindow.style.left) || 0;
 
   appWindow.classList.remove("snap-left", "snap-right");
 
-  // Snap to the left edge
-  if (windowRect.left <= areaRect.left + 20) {
-
+  // Snap to the left edge of the workspace
+  if (currentX <= 20) {
     appWindow.classList.add("snap-left");
-
   }
 
-  // Snap to the right edge
-  else if (windowRect.right >= areaRect.right - 20) {
-
+  // Snap to the right edge of the workspace
+  else if (
+    currentX + appWindow.offsetWidth >= windowArea.clientWidth - 20
+  ) {
     appWindow.classList.add("snap-right");
-
   }
 
 });
