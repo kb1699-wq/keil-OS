@@ -136,6 +136,60 @@ let virtualDesktops = [
     id: 1,
     name: "Desktop 1"
   }
+   
+function renderDesktopSwitcher() {
+
+  document.querySelectorAll(".desktop-switch").forEach(function(button) {
+    button.remove();
+  });
+
+  virtualDesktops.forEach(function(desktop) {
+
+    const button = document.createElement("button");
+
+    button.className = "desktop-switch";
+    button.textContent = desktop.name;
+
+    if (desktop.id === currentDesktop) {
+      button.classList.add("active-desktop");
+    }
+
+    button.addEventListener("click", function() {
+      switchDesktop(desktop.id);
+    });
+
+    desktopSwitcher.insertBefore(button, addDesktopButton);
+
+  });
+
+}
+
+function switchDesktop(desktopId) {
+
+  currentDesktop = desktopId;
+
+  document.querySelectorAll(".app-window").forEach(function(appWindow) {
+
+    appWindow.style.display =
+      Number(appWindow.dataset.desktopId) === currentDesktop
+        ? "flex"
+        : "none";
+
+  });
+
+  document.querySelectorAll(".taskbar-app-button").forEach(function(button) {
+
+    button.style.display =
+      Number(button.dataset.desktopId) === currentDesktop
+        ? "block"
+        : "none";
+
+  });
+
+  renderDesktopSwitcher();
+
+}
+
 ];
 
 let currentDesktop = 1;
