@@ -17,9 +17,9 @@ function startNovaOS() {
   desktop.style.display = "block";
 }
 
-window.addEventListener("load", function () {
-  setTimeout(startNovaOS, 2000);
-});
+
+setTimeout(startNovaOS, 2000);
+
 
 /* ==============================
    LIVE CLOCK
