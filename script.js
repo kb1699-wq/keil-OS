@@ -234,11 +234,17 @@ function setupWindowControls(appWindow) {
   const titleBar =
     appWindow.querySelector(".window-titlebar");
 
-  minimizeButton.addEventListener("click", function () {
+ 
+minimizeButton.addEventListener("click", function () {
 
-    appWindow.style.display = "none";
+  appWindow.style.display = "none";
 
-  });
+  if (appWindow.taskbarButton) {
+    appWindow.taskbarButton.classList.add("app-minimized");
+  }
+
+});
+
 
   maximizeButton.addEventListener("click", function () {
 
