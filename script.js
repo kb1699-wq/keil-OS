@@ -199,7 +199,7 @@ function openApp(appName, appIcon) {
   });
 
   taskbarApps.appendChild(taskbarButton);
-
+appWindow.taskbarButton = taskbarButton;
   setupWindowControls(appWindow);
 
   bringWindowToFront(appWindow);
