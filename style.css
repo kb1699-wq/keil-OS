@@ -564,3 +564,12 @@ body {
   opacity: 1;
   background: rgba(100, 150, 255, 0.35);
 }
+
+/* ACTIVE APPLICATION INDICATOR */
+
+.taskbar-app-button.app-active {
+  background: rgba(80, 130, 255, 0.4);
+  border: 1px solid rgba(140, 180, 255, 0.9);
+  box-shadow: 0 0 10px rgba(80, 130, 255, 0.45);
+  opacity: 1;
+}
