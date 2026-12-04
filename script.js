@@ -218,12 +218,25 @@ appWindow.taskbarButton = taskbarButton;
    BRING WINDOW TO FRONT
 ============================== */
 
+
 function bringWindowToFront(appWindow) {
 
   highestWindow++;
 
   appWindow.style.zIndex = highestWindow;
+
+  // Remove active status from all taskbar buttons
+  document.querySelectorAll(".taskbar-app-button").forEach(function(button) {
+    button.classList.remove("app-active");
+  });
+
+  // Highlight the active application's taskbar button
+  if (appWindow.taskbarButton) {
+    appWindow.taskbarButton.classList.add("app-active");
+  }
+
 }
+
 
 /* ==============================
    WINDOW CONTROLS
