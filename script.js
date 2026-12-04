@@ -190,6 +190,24 @@ function switchDesktop(desktopId) {
 
 }
 
+addDesktopButton.addEventListener("click", function() {
+
+  const newDesktop = {
+    id: nextDesktopId,
+    name: "Desktop " + nextDesktopId
+  };
+
+  nextDesktopId++;
+
+  virtualDesktops.push(newDesktop);
+
+  switchDesktop(newDesktop.id);
+
+});
+
+// Display the initial desktop
+renderDesktopSwitcher();
+
 ];
 
 let currentDesktop = 1;
