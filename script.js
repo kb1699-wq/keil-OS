@@ -193,10 +193,19 @@ function openApp(appName, appIcon) {
   taskbarButton.textContent = appIcon + " " + appName;
   taskbarButton.title = "Open " + appName;
 
-  taskbarButton.addEventListener("click", function () {
-    appWindow.style.display = "flex";
-    bringWindowToFront(appWindow);
-  });
+  
+taskbarButton.addEventListener("click", function () {
+
+  appWindow.style.display = "flex";
+
+  appWindow.classList.remove("maximized");
+
+  taskbarButton.classList.remove("app-minimized");
+
+  bringWindowToFront(appWindow);
+
+});
+
 
   taskbarApps.appendChild(taskbarButton);
 appWindow.taskbarButton = taskbarButton;
