@@ -221,7 +221,7 @@ function openApp(appName, appIcon) {
 
   appWindow.className = "app-window";
   appWindow.dataset.app = appName;
-
+appWindow.dataset.desktopId = currentDesktop;
   appWindow.style.left = (40 + windowCount * 25) + "px";
   appWindow.style.top = (40 + windowCount * 20) + "px";
 
@@ -260,6 +260,7 @@ function openApp(appName, appIcon) {
   const taskbarButton = document.createElement("button");
 
   taskbarButton.className = "taskbar-app-button";
+   taskbarButton.dataset.desktopId = currentDesktop;
   taskbarButton.textContent = appIcon + " " + appName;
   taskbarButton.title = "Open " + appName;
 
