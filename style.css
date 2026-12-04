@@ -595,3 +595,46 @@ body {
   max-height: none;
   border-radius: 10px;
 }
+
+/* NOVAOS VIRTUAL DESKTOP SWITCHER */
+
+#desktop-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+}
+
+.desktop-switch {
+  padding: 7px 12px;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(130, 160, 255, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.desktop-switch:hover {
+  background: rgba(100, 140, 255, 0.3);
+}
+
+.desktop-switch.active-desktop {
+  background: rgba(80, 130, 255, 0.4);
+  border-color: #8baaff;
+  box-shadow: 0 0 8px rgba(80, 130, 255, 0.4);
+}
+
+#add-desktop {
+  width: 32px;
+  height: 32px;
+  color: white;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(130, 160, 255, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#add-desktop:hover {
+  background: rgba(100, 140, 255, 0.4);
+}
